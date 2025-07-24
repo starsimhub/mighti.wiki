@@ -30,6 +30,7 @@ t2d_treatment = ReduceMortalityTx(
     rel_death_reduction=0.5,
     eligibility=lambda sim: sim.diseases.type2diabetes.affected.uids
 )
+```
 
 ## SDoH Interventions (in `interventions.py`)
 
