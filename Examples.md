@@ -10,8 +10,8 @@ Typical inputs include:
 
 - `eswatini_parameters.csv` — Disease parameters  
 - `eswatini_prevalence.csv` — Target prevalence for calibration or initial conditions  
-- `eswatini_population.csv` — Demographic data  
-- `eswatini_life_tables.csv` — Mortality input  
+- `eswatini_age_distribution.csv` — Demographic data  
+- `eswatini_mortality_rates.csv` — Mortality input  
 
 ---
 
