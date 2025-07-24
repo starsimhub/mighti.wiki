@@ -83,7 +83,7 @@ This is modeled through a **secondary connector** that:
 
 ## Where Do the Numbers Come From?
 
-We use data from published studies, such as **Lancet HIV 2024**, to define how much each condition affects adherence. For example:
+We use data from published studies, such as [Lancet HIV 2024](https://pubmed.ncbi.nlm.nih.gov/36731986/), to define how much each condition affects adherence. For example:
 
 | Condition               | Odds Ratio (Lower Adherence) |
 |-------------------------|------------------------------|
@@ -96,18 +96,6 @@ We use data from published studies, such as **Lancet HIV 2024**, to define how m
 | Stimulant use           | 1.81 |
 
 Odds ratios are converted into adherence probabilities and used to build the lookup table.
-
----
-
-## Input Files
-
-- **Odds Ratios Table:**  
-  Google Sheet with each condition’s odds ratio  
-  ➜ [View Odds Ratios Sheet](https://docs.google.com/spreadsheets/d/1nhCE-kVpYoVXi705__AQGhRar_unzrEFdBWP-2ESqPE/edit#gid=0)
-
-- **Adherence Matrix CSV:**  
-  Generated with a shared Google Colab notebook  
-  ➜ [View Notebook](https://colab.research.google.com/drive/1KzId66a_C74JTbTv0VD5_ALy0i0C8EIg?usp=sharing)
 
 ---
 
