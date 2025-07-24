@@ -1,5 +1,3 @@
-# Social Determinants of Health (SDoH) in MIGHTI
-
 MIGHTI includes flexible modules for simulating **social determinants of health (SDoH)** that affect disease risk, intervention access, and adherence outcomes. These modules capture individual-level social and structural conditions such as housing instability, education level, income, and trauma exposure.
 
 SDoH are modeled as modular components that can be toggled, extended, and integrated into interactions with health conditions, interventions, and adherence disruptors.
