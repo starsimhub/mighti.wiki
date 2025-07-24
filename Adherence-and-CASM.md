@@ -1,8 +1,6 @@
-# Adherence and CASM Module
-
 ## What is CASM?
 
-CASM stands for **Conditions Affecting Self-Management**. These are health or behavioral conditions that make it harder for people to stick to treatments like:
+CASM stands for **constellation of alcohol, substance, and mood-related**. These are health or behavioral conditions that make it harder for people to stick to treatments like:
 
 - HIV medication (ART, PrEP)
 - Chronic disease care (e.g., diabetes, hypertension)
@@ -33,7 +31,7 @@ Each condition increases the chance that a person will miss or stop treatment.
 
 Each simulated person is checked to see which of the 7 CASM conditions they have. For example:
 
-```
+```python
 [alcohol, depression, anxiety, pain, tobacco, opioid, stimulant] = [1, 0, 1, 0, 0, 1, 0]
 ```
 
@@ -120,4 +118,3 @@ The CASM module helps MIGHTI simulate **realistic barriers to care** by:
 - Allowing interventions to improve those conditions
 - Capturing spillover effects where better mental health improves physical health
 
-It brings us closer to modeling the **true complexity of human health behavior**.
