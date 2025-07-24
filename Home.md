@@ -45,7 +45,8 @@ Prevalence-matching calibration (e.g., for p_acquire) is used to ensure realisti
 - Uses a multidimensional lookup table of adherence probabilities
 - Treatment of CASM conditions can improve adherence via spillover effects
 
-
+### Pathways from interventions to Health Outcomes
+![](https://github.com/starsimhub/mighti/blob/main/docs/images/pathway2.png)
 
 ---
 
