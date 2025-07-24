@@ -40,6 +40,7 @@ Prevalence-matching calibration (e.g., for p_acquire) is used to ensure realisti
 - Used to drive disparities in access, eligibility, and outcomes
 
 ### CASM-Based Adherence Disruption
+- CASM stands for constellation of alcohol, substance, and mood-related
 - Adherence affected by binary flags for 7 CASM conditions:
   - Alcohol use, depression, anxiety, pain, tobacco, opioid, stimulant use
 - Uses a multidimensional lookup table of adherence probabilities
