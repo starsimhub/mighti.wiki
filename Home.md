@@ -5,7 +5,7 @@
 MIGHTI (Model of Inter-Generational Health, Transmission, and Interventions) is a Python-based agent-based modeling framework designed to simulate the dynamics of health and disease across a population. Built upon the [Starsim](https://github.com/starsimhub/starsim) simulation engine, MIGHTI enables complex interactions between diseases, interventions, social determinants, and individual agent characteristics.
 
 MIGHTI simulates a wide range of health conditions (HCs), including both noncommunicable diseases (NCDs) such as diabetes, cardiovascular disease, and depression, and infectious diseases (IDs) such as HIV, tuberculosis, and HPV.
-
+![](https://github.com/starsimhub/mighti/blob/main/docs/images/framework.png)
 ---
 
 ## Core Inputs
