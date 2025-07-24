@@ -1,4 +1,4 @@
-MIGHTI includes flexible modules for simulating **social determinants of health (SDoH)** that affect disease risk, intervention access, and adherence outcomes. These modules capture individual-level social and structural conditions such as housing instability, education level, income, and trauma exposure.
+MIGHTI includes flexible modules for simulating **social determinants of health (SDoH)** that affect disease risk, intervention access, and adherence outcomes. These modules represent individual-level social and structural conditions such as housing instability, educational attainment, income, and community violence exposure.
 
 SDoH are modeled as modular components that can be toggled, extended, and integrated into interactions with health conditions, interventions, and adherence disruptors.
 
@@ -10,7 +10,7 @@ SDoH are modeled as modular components that can be toggled, extended, and integr
 |--------|-------------|---------------------|
 | `NeighbourhoodSituation` | Physical and environmental conditions such as housing, walkability, and public infrastructure | `Housing`, `Transportation`, `Park`, `Walkability` |
 | `SocialContext` | Social dynamics including trauma, community ties, and justice system exposure | `ViolenceExposure_Trauma`, `SupportSystem`, `CommunityEngage`, `PolicingJustice` |
-| `EducationSituation` | Educational attainment and literacy, which affect health literacy and access to care | `EarlyChildhoodEducation`, `Literacy`, `EducationStatus` |
+| `EducationSituation` | Educational attainment and literacy — higher levels are associated with better health outcomes and access to resources” | `EarlyChildhoodEducation`, `Literacy`, `EducationStatus` |
 | `EconomicSituation` | Income, employment, and financial stability | `Income`, `Employment` |
 | `HealthCareSystem` | Access to health services, insurance coverage, and cultural/language appropriateness | `HealthCareAvailability`, `Language_Culture_Appropriate`, `HealthCareAccess_Insurance` |
 
@@ -42,13 +42,17 @@ class NeighbourhoodSituation(ss.Module):
 Future extensions may define similar logic for Transportation, Walkability, and Park access.
 
 ## How SDoH Are Used in MIGHTI
+
 SDoH modules influence multiple aspects of simulation logic:
 * Intervention Eligibility: Individuals with low_income or low_education may have reduced access or coverage.
 * Adherence Disruption: CASM-based adherence can be compounded by SDoH factors (e.g., unstable housing, trauma).
 * Health Disparities: SDoH can modify acquisition and mortality probabilities (rel_acquire, rel_death) for health conditions.
 * Intervention Targeting: Policies can be applied to improve SDoH directly (e.g., a housing support intervention).
 
-## Customization
+Note: Many SDoH-health relationships are bidirectional. For example, poor health may also lead to lower income or hinder educational attainment. MIGHTI currently treats these as unidirectional effects, but future versions may extend support for feedback loops.
+
+
+## Customization and Extension
 
 All SDoH modules are designed to be extensible. You can:
 * Define new binary states (e.g., insured, trauma_exposed)
