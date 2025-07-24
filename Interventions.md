@@ -1,5 +1,3 @@
-# Interventions Module
-
 MIGHTI supports a modular intervention system built on top of the base capabilities provided by [StarSim](https://github.com/starsimhub/starsim) and [STI-Sim](https://github.com/starsimhub/stisim). These core frameworks already include common intervention types such as:
 
 - **Testing** (e.g., HIV testing via `sti.HIVTest`)
