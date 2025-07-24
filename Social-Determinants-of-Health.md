@@ -56,7 +56,8 @@ All SDoH modules are designed to be extensible. You can:
 * Connect them to interventions (e.g., housing-first policy)
 * Use them in eligibility or adherence logic
 
-⸻
+
+---
 
 Want to add your own SDoH module? Simply create a new subclass inheriting from ss.Module or ss.Connector, and register any new State variables in __init__().
 
