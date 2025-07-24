@@ -45,6 +45,8 @@ Prevalence-matching calibration (e.g., for p_acquire) is used to ensure realisti
 - Uses a multidimensional lookup table of adherence probabilities
 - Treatment of CASM conditions can improve adherence via spillover effects
 
+
+
 ---
 
 ## Model Capabilities
