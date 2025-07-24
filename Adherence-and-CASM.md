@@ -83,7 +83,7 @@ This is modeled through a **secondary connector** that:
 
 ## Where Do the Numbers Come From?
 
-We use data from published studies, such as [Lancet HIV 2024](https://pubmed.ncbi.nlm.nih.gov/36731986/), to define how much each condition affects adherence. For example:
+We use data from published studies, such as [Bershteyn et al, Lancet HIV 2023](https://pubmed.ncbi.nlm.nih.gov/36731986/), to define how much each condition affects adherence. For example:
 
 | Condition               | Odds Ratio (Lower Adherence) |
 |-------------------------|------------------------------|
