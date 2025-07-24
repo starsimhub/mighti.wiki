@@ -20,17 +20,20 @@ Typical inputs include:
 To run a basic simulation:
 
 ```python
-# mighti_main.py (simplified)
-import mighti as mi
-sim = mi.prepare_data_for_year(
-    year=2020,
-    pop_size=50000,
-    location='Eswatini',
-    prevalence_file='data/eswatini_prevalence.csv',
-    parameter_file='data/eswatini_parameters.csv',
-    life_table_file='data/eswatini_life_tables.csv',
-    pop_file='data/eswatini_population.csv',
-)
+    sim = ss.Sim(
+        n_agents=10_000,
+        networks= [ss.MaternalNet(), sti.StructuredSexual()],
+        start=2000,
+        stop=2020,
+        people=ss.People(n_agents, age_data=pd.read_csv(csv_path_age)),
+        demographics=[ss.Pregnancy(pars=fertility_rate),  ss.Deaths(death_rates)],
+        analyzers=[deaths_analyzer, survivorship_analyzer, prevalence_analyzer, death_cause_analyzer],
+        diseases=['HIV','Type2Diabetes'],
+        connectors=[mi.NCDHIVConnector(ncd_hiv_rel_sus)],
+        interventions = [hiv_test, art, vmmc, prep, t2d_tx],
+        copy_inputs=False,
+        label='With Interventions'
+    )
 
 sim.run()
 ```
