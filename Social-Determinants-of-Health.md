@@ -22,7 +22,6 @@ Each module can define one or more `starsim.State` flags (e.g., `low_income`, `h
 
 ```python
 class NeighbourhoodSituation(ss.Module):
-    &quot;&quot;&quot;Models unstable housing as a binary state influenced by employment.&quot;&quot;&quot;
 
     def __init__(self, prob=0.3):
         super().__init__()
