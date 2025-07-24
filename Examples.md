@@ -44,37 +44,36 @@ This will initialize the population, assign health conditions, and simulate dise
 
 ## Output Examples
 
-After simulation, you can analyze:
+After running a simulation, you can analyze the results using the following methods:
 
-1. Life Expectancy
-
-```python
-from mighti.life_expectancy import estimate_life_expectancy
-le_df = estimate_life_expectancy(sim)
-```
-
-This returns a dataframe with life expectancy by sex and year.
-
-
-2. Prevalence and Mortality
+1. Mortality
 
 ```python
-from mighti.prevalence_analyzer import get_prevalence_df
-df = get_prevalence_df(sim, condition='Type2Diabetes', by_sex=True)
+from mighti.life_expectancy import calculate_mortality_rates
+mx_df = calculate_mortality_rates(sim, deaths_module, endyear)
 ```
 
-This shows the modeled prevalence over time. Use this to compare against empirical data.
+This returns a DataFrame with age- and sex-specific mortality rates for the specified year.
 
----
+
+2. Life Expectancy
+
+```python
+from mighti.life_expectancy import calculate_life_table_from_mx
+le_df = calculate_life_table_from_mx(sim, df_mx_male, df_mx_female)
+```
+
+This generates a life table and estimates life expectancy by sex for the given year.
+
 
 3. Plotting Results
 
 ```python
-from mighti.plot_functions import plot_life_expectancy
-plot_life_expectancy(sim)
+from mighti.plot_functions import plot_mean_prevalence_plhiv
+plot_mean_prevalence_plhiv(sim, prevalence_analyzer, 'Type2Diabetes')
 ```
 
-This will generate a simple plot of life expectancy over time by sex and scenario.
+This produces a plot of Type 2 Diabetes prevalence over time, stratified by sex and HIV status (with and without HIV).
 
 ---
 
