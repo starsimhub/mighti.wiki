@@ -32,17 +32,17 @@
 
 In the Spyder **console**, type the following **one line at a time**.
 
-> In Spyder, prefix each command with `!` to run shell commands.
+> In Spyder, you might need to prefix each command with `!` to run shell commands.
 
 ```python
 # Clone the repository
-!git clone https://github.com/starsimhub/mighti.git
+git clone https://github.com/starsimhub/mighti.git
 
 # Change into the directory
-%cd mighti
+cd mighti
 
 # Install MIGHTI in editable mode
-!pip install -e .
+pip install -e .
 
 # Install required dependencies
-!pip install starsim stisim
+pip install starsim stisim
