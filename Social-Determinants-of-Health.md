@@ -69,6 +69,7 @@ For example:
 
 ```python
 class MyCustomSDoH(ss.Module):
+
     def __init__(self):
         super().__init__()
         self.my_state = ss.State(name='my_state')
