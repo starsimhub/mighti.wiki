@@ -56,12 +56,22 @@ Prevalence-matching calibration (e.g., for p_acquire) is used to ensure realisti
 
 ---
 
-Next steps:  
-Check out the following wiki pages:
-
-- [Getting Started](Getting-Started)
-- [Parameter Preparation](Parameter-Preparation)
-- [Calibration](Calibration)
-- [Documenting Interventions](Interventions)
-- [SDoH Module Integration](SDoH-Modules)
-- [CASM and Adherence](Adherence-Module)
+Wiki Pages for MIGHTI
+	•	[Getting Started](https://github.com/starsimhub/mighti/wiki/Getting-Started)
+Installation, dependencies, and how to run your first simulation.
+	•	[Parameter Preparation](https://github.com/starsimhub/mighti/wiki/Parameter-Preparation)
+Guide to preparing and formatting inputs such as p_death, dur_condition, and demographic files.
+	•	[Health Conditions Module](https://github.com/starsimhub/mighti/wiki/Health-Conditions)
+Overview of how diseases (e.g., HIV, diabetes, cancer) are modeled in conditions.py.
+	•	[Interventions Module](https://github.com/starsimhub/mighti/wiki/Interventions)
+How interventions (e.g., ART, PrEP, lifestyle changes) are defined and targeted in interventions.py.
+	•	[SDoH Module](https://github.com/starsimhub/mighti/wiki/Social-Determinants-of-Health)
+How neighborhood, poverty, education, and structural factors are modeled in sdoh.py.
+	•	[CASM Conditions and Adherence](https://github.com/starsimhub/mighti/wiki/Adherence-and-CASM)
+Modeling adherence disrupters like depression, alcohol, tobacco, etc. via adherence.py.
+	•	[Interactions Module](https://github.com/starsimhub/mighti/wiki/Disease-Interactions)
+Risk-based links between HIV and other conditions using relative risk matrices from interactions.py.
+	•	[Calibration](https://github.com/starsimhub/mighti/wiki/Calibration)
+Steps for fitting acquisition probabilities to prevalence data via Starsim’s calibration tools.
+	•	[Simulation Examples](https://github.com/starsimhub/mighti/wiki/Examples)
+End-to-end run of mighti_main.py, life expectancy estimation, and sample results.
