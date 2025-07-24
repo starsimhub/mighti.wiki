@@ -48,19 +48,6 @@ SDoH modules influence multiple aspects of simulation logic:
 * Health Disparities: SDoH can modify acquisition and mortality probabilities (rel_acquire, rel_death) for health conditions.
 * Intervention Targeting: Policies can be applied to improve SDoH directly (e.g., a housing support intervention).
 
-## Planned Subclass Extensions
-Subclass | Associated Outcomes
--- | --
-EarlyChildhoodEducation | Long-term improvements in health literacy and prevention behavior
-ViolenceExposure_Trauma | Increases risk of depression, PTSD, and adherence barriers
-SupportSystem | Buffers the effect of CASM conditions on treatment success
-Walkability | Affects obesity, cardiovascular health, and physical activity
-Language_Culture_Appropriate | Modulates access to culturally responsive healthcare
-
-Each subclass may inherit from a core SDoH module and define its own states and update logic.
-
-⸻
-
 ## Customization
 
 All SDoH modules are designed to be extensible. You can:
