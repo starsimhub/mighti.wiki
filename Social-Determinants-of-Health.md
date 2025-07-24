@@ -24,49 +24,6 @@ Each module can define one or more `starsim.State` flags (e.g., `low_income`, `h
 
 ```python
 class NeighbourhoodSituation(ss.Module):
-    """Models unstable housing as a binary state influenced by employment."""
-
-    def __init__(self, prob=0.3):
-        super().__init__()
-        self.name = 'neighbourhood_situation'
-        self.prob = prob
-        self.housing_unstable = ss.State(name='housing_unstable', label='Unstable Housing')
-
-    def step(self):
-        ppl = self.sim.people
-        if hasattr(ppl, 'employed'):
-            employed = ppl.employed
-            at_risk = self.housing_unstable & employed
-            to_stabilize = at_risk[np.random.rand(len(at_risk)) < 0.3]
-            self.housing_unstable[to_stabilize] = False
-```
-
-# Social Determinants of Health (SDoH) in MIGHTI
-
-MIGHTI includes flexible modules for simulating **social determinants of health (SDoH)** that affect disease risk, intervention access, and adherence outcomes. These modules capture individual-level social and structural conditions such as housing instability, education level, income, and trauma exposure.
-
-SDoH are modeled as modular components that can be toggled, extended, and integrated into interactions with health conditions, interventions, and adherence disruptors.
-
----
-
-## Core SDoH Modules
-
-| Module | Description | Example Subclasses |
-|--------|-------------|---------------------|
-| `NeighbourhoodSituation` | Physical and environmental conditions such as housing, walkability, and public infrastructure | `Housing`, `Transportation`, `Park`, `Walkability` |
-| `SocialContext` | Social dynamics including trauma, community ties, and justice system exposure | `ViolenceExposure_Trauma`, `SupportSystem`, `CommunityEngage`, `PolicingJustice` |
-| `EducationSituation` | Educational attainment and literacy, which affect health literacy and access to care | `EarlyChildhoodEducation`, `Literacy`, `EducationStatus` |
-| `EconomicSituation` | Income, employment, and financial stability | `Income`, `Employment` |
-| `HealthCareSystem` | Access to health services, insurance coverage, and cultural/language appropriateness | `HealthCareAvailability`, `Language_Culture_Appropriate`, `HealthCareAccess_Insurance` |
-
-Each module can define one or more `starsim.State` flags (e.g., `low_income`, `housing_unstable`) and update them dynamically over time through a `step()` method.
-
----
-
-## Example Implementation: Housing Stability
-
-```python
-class NeighbourhoodSituation(ss.Module):
     &quot;&quot;&quot;Models unstable housing as a binary state influenced by employment.&quot;&quot;&quot;
 
     def __init__(self, prob=0.3):
