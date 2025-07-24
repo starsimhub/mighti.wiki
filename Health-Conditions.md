@@ -1,5 +1,3 @@
-# Health Conditions Module
-
 This page describes how health conditions (HCs) are defined, parameterized, and simulated in the MIGHTI framework.  
 MIGHTI supports both infectious and noncommunicable diseases, with flexible modeling capabilities for acquisition, progression, remission, and mortality.
 
