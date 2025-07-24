@@ -28,7 +28,7 @@
    - A script editor (left panel)
    - A console (bottom right), where you will run commands
 
-### 📦 Step 3: Install MIGHTI and Dependencies
+### Step 3: Install MIGHTI and Dependencies
 
 In the Spyder **console**, type the following **one line at a time**.
 
