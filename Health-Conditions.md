@@ -9,8 +9,8 @@ Health conditions in MIGHTI inherit from Starsim’s disease base classes and fa
 
 - **RemittingDisease**: Used for conditions that can spontaneously resolve or remit (e.g., depression)
 - **ChronicDisease**: Used for lifelong conditions without natural remission (e.g., type 2 diabetes)
-- **AcuteDisease**: Used for short-term conditions (e.g., influenza)
-- **GenericSIS**: For infections with repeated acquisition and recovery (e.g., HPV)
+- **AcuteDisease**: Used for short-term conditions (e.g., road injuries)
+- **GenericSIS**: For infections with repeated acquisition and recovery (e.g., Flu)
 
 ---
 
