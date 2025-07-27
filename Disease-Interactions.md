@@ -16,7 +16,7 @@ These non-HIV interactions are handled via a general-purpose interaction matrix.
 
 ## Input Format
 
-Interactions are specified using a square ($n \times n$) matrix stored in a CSV file. Both the row and column names correspond to the same set of health conditions. Each entry in the matrix represents a **relative risk multiplier** that modifies the acquisition probability of the column condition, given that the row condition is already present.
+HC-HC interactions are specified using a square ($n \times n$) matrix stored in a CSV file. Both the row and column names correspond to the same set of health conditions. Each entry in the matrix represents a **relative risk multiplier** that modifies the acquisition probability of the column condition, given that the row condition is already present.
 
 ### Example structure (partial):
 
@@ -35,25 +35,17 @@ Interactions are implemented using Starsim's connector system:
 - `NCDHIVConnector` handles susceptibility modifiers for people living with HIV.
 - `DiseaseInteractionConnector` processes all other health condition–to–health condition interactions based on the matrix.
 
-## How to Use
 
-1. Prepare your interaction matrix in a CSV file (e.g., `rel_sus.csv`) with condition names as both row and column headers.
-2. Load and pass to the simulation as interaction connectors.
+### How To Use:
 
-### Example:
+HC-HC interactions are dynamically created as:
 
 ```python
 interaction_df = pd.read_csv("mighti/data/rel_sus.csv", index_col=0)
 connectors = mi.create_connectors(interaction_df)
 ```
-Add the connectors to your simulation configuration:
-```python
-sim = ss.Sim(connectors=connectors, ...)
-```
 
-## HIV-Specific Interactions
-
-HIV-related susceptibility is often stored separately in the main disease parameter file (e.g., eswatini_parameters.csv) as a rel_sus column. For example, if HIV increases the risk of cardiovascular disease by a factor of 2.1:
+And HIV-related susceptibility is often stored separately in the main disease parameter file (e.g., eswatini_parameters.csv) as a rel_sus column. For example, if HIV increases the risk of cardiovascular disease by a factor of 2.1:
 
 ```python
 condition,rel_sus
@@ -66,4 +58,9 @@ This can be passed via:
 hiv_risks = df.set_index("condition")["rel_sus"].to_dict()
 ncd_hiv_connector = mi.NCDHIVConnector(hiv_risks)
 connectors = [ncd_hiv_connector]
+```
+
+Add the connectors to your simulation configuration:
+```python
+sim = ss.Sim(connectors=connectors, ...)
 ```
