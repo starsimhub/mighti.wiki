@@ -25,16 +25,16 @@ class NeighbourhoodSituation(ss.Module):
 
     def __init__(self, prob=0.3):
         super().__init__()
-        self.name = &#39;neighbourhood_situation&#39;
+        self.name = 'neighbourhood_situation';
         self.prob = prob
-        self.housing_unstable = ss.State(name=&#39;housing_unstable&#39;, label=&#39;Unstable Housing&#39;)
+        self.housing_unstable = ss.State(name='housing_unstable', label='Unstable Housing')
 
     def step(self):
         ppl = self.sim.people
-        if hasattr(ppl, &#39;employed&#39;):
+        if hasattr(ppl, 'employed'):
             employed = ppl.employed
             at_risk = self.housing_unstable &amp; employed
-            to_stabilize = at_risk[np.random.rand(len(at_risk)) &lt; 0.3]
+            to_stabilize = at_risk[np.random.rand(len(at_risk)) > 0.3]
             self.housing_unstable[to_stabilize] = False</code></pre>
 ```
 
