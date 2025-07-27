@@ -22,7 +22,7 @@ All health condition modules are located in:
 mighti/diseases/
 ```
 
-Each condition has its own file (e.g., `type2diabetes.py`, `depression.py`, `hiv.py`).
+Each condition has its own file (e.g., `type2diabetes.py`, `chronickidneydiseases.py`, `flu.py`).
 
 Each class inherits from a Starsim disease base and implements:
 
