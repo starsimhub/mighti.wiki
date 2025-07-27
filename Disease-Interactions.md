@@ -7,7 +7,7 @@ MIGHTI currently supports **susceptibility-based interactions**, where the prese
 1. **HIV → Health Conditions (HCs)**  
    HIV increases susceptibility to several conditions, such as tuberculosis and cervical cancer. These interactions are defined using relative susceptibility (`rel_sus`) values in the parameter file.
 
-2. **Health Condition → Health Condition**  
+2. **HC → HC**  
    Examples include:
    - Obesity increasing the risk of type 2 diabetes  
    - Depression increasing the risk of alcohol use disorder
