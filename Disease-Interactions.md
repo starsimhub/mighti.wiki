@@ -28,6 +28,13 @@ HC-HC interactions are specified using a square ($n \times n$) matrix stored in 
 - The entry `7.37` under *Type2Diabetes* in the *Obesity* row indicates that obesity increases the risk of type 2 diabetes by a factor of 7.37.
 - Blank entries imply no specified interaction.
 
+HIV-related susceptibility is often stored separately in the main disease parameter file (e.g., eswatini_parameters.csv) as a rel_sus column. For example, if HIV increases the risk of cardiovascular disease by a factor of 2.1:
+
+```python
+condition,rel_sus
+CardiovascularDiseases,2.1
+```
+
 ## Implementation
 
 Interactions are implemented using Starsim's connector system:
@@ -45,14 +52,7 @@ interaction_df = pd.read_csv("mighti/data/rel_sus.csv", index_col=0)
 connectors = mi.create_connectors(interaction_df)
 ```
 
-And HIV-related susceptibility is often stored separately in the main disease parameter file (e.g., eswatini_parameters.csv) as a rel_sus column. For example, if HIV increases the risk of cardiovascular disease by a factor of 2.1:
-
-```python
-condition,rel_sus
-CardiovascularDiseases,2.1
-```
-
-This can be passed via:
+HIV-HC interactions can be passed via:
 
 ```python
 hiv_risks = df.set_index("condition")["rel_sus"].to_dict()
