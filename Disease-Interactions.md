@@ -18,7 +18,7 @@ These non-HIV interactions are handled via a general-purpose interaction matrix.
 
 ## Input Format
 
-Interactions are specified using a **square \( n \times n \)** matrix stored in a CSV file. Both the row and column names correspond to the same set of health conditions. Each entry in the matrix represents a **relative risk multiplier** that modifies the acquisition probability of the column condition, given that the row condition is already present.
+Interactions are specified using a square ($n \times n$) matrix stored in a CSV file. Both the row and column names correspond to the same set of health conditions. Each entry in the matrix represents a **relative risk multiplier** that modifies the acquisition probability of the column condition, given that the row condition is already present.
 
 ### Example structure (partial):
 
