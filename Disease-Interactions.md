@@ -1,5 +1,3 @@
-# Interactions Module
-
 MIGHTI supports structured interactions between health conditions, allowing the presence of one condition to influence the acquisition risk of another. These interactions are defined explicitly and implemented using Starsim's connector architecture.
 
 ## Types of Interactions
