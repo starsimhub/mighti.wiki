@@ -8,7 +8,7 @@ MIGHTI supports both infectious and noncommunicable diseases, with flexible mode
 Health conditions in MIGHTI inherit from Starsim’s disease base classes and fall into the following categories:
 
 - **RemittingDisease**: Used for conditions that can spontaneously resolve or remit (e.g., depression)
-- **ChronicDisease**: Used for lifelong conditions without natural remission (e.g., type 2 diabetes)
+- **ChronicDisease**: Used for lifelong conditions without natural remission (e.g., chronic kidney disease)
 - **AcuteDisease**: Used for short-term conditions (e.g., road injuries)
 - **GenericSIS**: For infections with repeated acquisition and recovery (e.g., Flu)
 
