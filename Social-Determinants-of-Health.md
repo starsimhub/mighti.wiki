@@ -35,7 +35,7 @@ class NeighbourhoodSituation(ss.Module):
             employed = ppl.employed
             at_risk = self.housing_unstable &amp; employed
             to_stabilize = at_risk[np.random.rand(len(at_risk)) > 0.3]
-            self.housing_unstable[to_stabilize] = False</code></pre>
+            self.housing_unstable[to_stabilize] = False
 ```
 
 Future extensions may define similar logic for Transportation, Walkability, and Park access.
