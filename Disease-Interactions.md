@@ -1,53 +1,71 @@
-Interactions Module
+# Interactions Module
 
-MIGHTI allows structured interactions between multiple health conditions. These interactions can affect susceptibility, mortality, and other health outcomes, and are defined explicitly in connector modules.
+MIGHTI supports structured interactions between health conditions, allowing the presence of one condition to influence the acquisition risk of another. These interactions are defined explicitly and implemented using Starsim's connector architecture.
 
-Types of Interactions
-1. HIV → Health Conditions (HCs)
-* HIV increases susceptibility to certain conditions (e.g., tuberculosis, cervical cancer).
-* Specified using rel_sus in the parameter file.
-2. HC → HC
-* E.g., Obesity increases risk of Type 2 Diabetes.
-* E.g., Depression increases risk of Alcohol Use Disorder.
+## Types of Interactions
 
-Implementation
+MIGHTI currently supports **susceptibility-based interactions**, where the presence of one condition increases the likelihood of acquiring another. Two main types are modeled:
 
-Interactions are implemented via Starsim’s connector architecture.
-* NCDHIVConnector: Modulates susceptibility for people living with HIV.
-* DiseaseInteractionConnector: Handles other binary-to-binary disease interactions.
+1. **HIV → Health Conditions (HCs)**  
+   HIV increases susceptibility to several conditions, such as tuberculosis and cervical cancer. These interactions are defined using relative susceptibility (`rel_sus`) values in the parameter file.
 
-Input Format
+2. **Health Condition → Health Condition**  
+   Examples include:
+   - Obesity increasing the risk of type 2 diabetes  
+   - Depression increasing the risk of alcohol use disorder
 
-Interactions are read from CSV files, with the following structure:
+These non-HIV interactions are handled via a general-purpose interaction matrix.
 
-condition1,condition2,mechanism,value
-obesity,type2diabetes,sus,1.8
-depression,alcoholusedisorder,sus,1.6
+## Input Format
 
-* condition1: Source condition
-* condition2: Target condition
-* mechanism: Currently supports sus (susceptibility)
-* value: Relative risk multiplier
+Interactions are specified using a **square \( n \times n \)** matrix stored in a CSV file. Both the row and column names correspond to the same set of health conditions. Each entry in the matrix represents a **relative risk multiplier** that modifies the acquisition probability of the column condition, given that the row condition is already present.
 
-How to Use
-* Define interaction CSV in data/rel_sus.csv or another filepath
-* Load into the simulation via:
+### Example structure (partial):
 
-interaction_df = pd.read_csv("mighti/data/rel_sus.csv")
+| has_condition             | Type2Diabetes | Hypertension | AlcoholUseDisorder |
+|--------------------------|---------------|--------------|--------------------|
+| **Obesity**              | 7.37          | 1.87         |                    |
+| **MajorDepressiveDisorder** | 1.37        | 1.42         | 1.6                |
+
+- The entry `7.37` under *Type2Diabetes* in the *Obesity* row indicates that obesity increases the risk of type 2 diabetes by a factor of 7.37.
+- Blank entries imply no specified interaction.
+
+## Implementation
+
+Interactions are implemented using Starsim's connector system:
+
+- `NCDHIVConnector` handles susceptibility modifiers for people living with HIV.
+- `DiseaseInteractionConnector` processes all other health condition–to–health condition interactions based on the matrix.
+
+## How to Use
+
+1. Prepare your interaction matrix in a CSV file (e.g., `rel_sus.csv`) with condition names as both row and column headers.
+2. Load and pass to the simulation as interaction connectors.
+
+### Example:
+
+```python
+interaction_df = pd.read_csv("mighti/data/rel_sus.csv", index_col=0)
 connectors = mi.create_connectors(interaction_df)
+```
+Add the connectors to your simulation configuration:
+```python
+sim = ss.Sim(connectors=connectors, ...)
+```
 
+## HIV-Specific Interactions
 
-* Add connectors=connectors in your ss.Sim() arguments
+HIV-related susceptibility is often stored separately in the main disease parameter file (e.g., eswatini_parameters.csv) as a rel_sus column. For example, if HIV increases the risk of cardiovascular disease by a factor of 2.1:
 
-Example
-
-If HIV increases the risk of cardiovascular disease by a factor of 2.1, then in eswatini_parameters.csv:
-
+```python
 condition,rel_sus
-cardiovasculardisease,2.1
+CardiovascularDiseases,2.1
+```
 
-And in your code:
+This can be passed via:
 
-ncd_hiv_rel_sus = df.set_index('condition')['rel_sus'].to_dict()
-ncd_hiv_connector = mi.NCDHIVConnector(ncd_hiv_rel_sus)
-interactions = [ncd_hiv_connector]
+```python
+hiv_risks = df.set_index("condition")["rel_sus"].to_dict()
+ncd_hiv_connector = mi.NCDHIVConnector(hiv_risks)
+connectors = [ncd_hiv_connector]
+```
