@@ -14,31 +14,15 @@ SDoH are modeled as modular components that can be toggled, extended, and integr
 | `EconomicSituation` | Income, employment, and financial stability | `Income`, `Employment` |
 | `HealthCareSystem` | Access to health services, insurance coverage, and cultural/language appropriateness | `HealthCareAvailability`, `Language_Culture_Appropriate`, `HealthCareAccess_Insurance` |
 
-Each module can define one or more `starsim.State` flags (e.g., `low_income`, `housing_unstable`) and update them dynamically over time through a `step()` method.
+These state variables are created using `ss.BoolArr` and are available as `sim.people.neighbourhood_situation`, etc., without requiring the module to define them.
+
 
 ---
 
-## Example Implementation: Housing Stability
+## Inheritance at Birth
 
-```python
-class NeighbourhoodSituation(ss.Module):
+MIGHTI supports automatic inheritance of SDoH states from mother to child via the `MaternalNet` in starsim.
 
-    def __init__(self, prob=0.3):
-        super().__init__()
-        self.name = 'neighbourhood_situation';
-        self.prob = prob
-        self.housing_unstable = ss.State(name='housing_unstable', label='Unstable Housing')
-
-    def step(self):
-        ppl = self.sim.people
-        if hasattr(ppl, 'employed'):
-            employed = ppl.employed
-            at_risk = self.housing_unstable &amp; employed
-            to_stabilize = at_risk[np.random.rand(len(at_risk)) > 0.3]
-            self.housing_unstable[to_stabilize] = False
-```
-
-Future extensions may define similar logic for Transportation, Walkability, and Park access.
 
 ## How SDoH Are Used in MIGHTI
 
@@ -58,24 +42,4 @@ All SDoH modules are designed to be extensible. You can:
 * Modify step() methods to simulate transitions over time
 * Connect them to interventions (e.g., housing-first policy)
 * Use them in eligibility or adherence logic
-
-
----
-
-Want to add your own SDoH module? Simply create a new subclass inheriting from ss.Module or ss.Connector, and register any new State variables in __init__().
-
-
-For example:
-
-```python
-class MyCustomSDoH(ss.Module):
-
-    def __init__(self):
-        super().__init__()
-        self.my_state = ss.State(name='my_state')
-
-    def step(self):
-        # Logic to update self.my_state
-        pass
-```
 
