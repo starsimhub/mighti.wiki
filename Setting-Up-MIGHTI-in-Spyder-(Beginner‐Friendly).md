@@ -4,7 +4,7 @@ Recommended: Do not install MIGHTI in your base (root) environment. Use a separa
 
 ---
 
-##Step 1: Open Terminal
+## Step 1: Open Terminal
 
 On Mac, open:
 
@@ -16,7 +16,7 @@ Anaconda Prompt
 
 ---
 
-##Step 2: Create a Clean Conda Environment
+## Step 2: Create a Clean Conda Environment
 
 ```python
 conda create --name mighti python=3.11
@@ -27,7 +27,7 @@ You can replace mighti with another name if you prefer.
 
 ---
 
-##Step 3: Navigate to Your MIGHTI Folder and Install
+## Step 3: Navigate to Your MIGHTI Folder and Install
 
 Assuming MIGHTI is located in ~/Documents/MIGHTI:
 
@@ -42,7 +42,7 @@ pip install -r docs/requirements.txt
 
 ---
 
-##Step 4: Install Spyder Kernels in the Environment
+## Step 4: Install Spyder Kernels in the Environment
 
 This step allows Spyder to connect to this environment:
 
@@ -53,7 +53,7 @@ conda install spyder-kernels=2.5
 (Or use `pip install spyder-kernels==2.5.*`)
 
 ---
-##Step 5: Point Spyder to the New Environment
+## Step 5: Point Spyder to the New Environment
 	1.	Open Spyder
 	2.	Go to python → Preferences → Python Interpreter
 	3.	Select: "Use the following Python interpreter" → Browse to:
@@ -65,7 +65,7 @@ or
 
 ---
 
-##Confirm Setup
+## Confirm Setup
 
 In the Spyder Console, run:
 
