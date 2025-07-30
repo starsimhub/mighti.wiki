@@ -21,8 +21,9 @@ These state variables are created using `ss.BoolArr` and are available as `sim.p
 
 ## Inheritance at Birth
 
-MIGHTI supports automatic inheritance of SDoH states from mother to child via the `MaternalNet` in starsim.
-
+MIGHTI supports automatic inheritance of SDoH states from mother to child via the MaternalNet in StarSim. Inheritance can be:
+* **Complete** (e.g., all newborns match the mother’s state), or
+* **Probabilistic** (e.g., 90% inherit, 10% randomized), allowing for flexible modeling of intergenerational transmission.
 
 ## How SDoH Are Used in MIGHTI
 
