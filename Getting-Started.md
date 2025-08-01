@@ -1,4 +1,4 @@
-This guide walks you through setting up a clean environment and running MIGHTI in **Spyder**, **VS Code**, or any IDE of your choice.
+This guide walks you through setting up a clean environment and running MIGHTI in **Spyder**.
 
 **Recommended**: Do **not** install MIGHTI in your base (root) environment.  
 Instead, use a dedicated `conda` environment for clean reproducibility.
@@ -70,7 +70,7 @@ pip install -r docs/requirements.txt
 
 ## Step 5 (Optional): Enable Spyder Compatibility
 
-If you're using **Spyder**, install the Spyder kernel:
+Install the Spyder kernel:
 
 ```bash
 conda install spyder-kernels=2.5
@@ -115,7 +115,7 @@ You should see the path to your conda environment, e.g.,
 
 You can now:
 - Run `mighti_main.py` simulations
-- Use Spyder, VS Code, or Terminal
+- Use Spyder
 - Run tests: `pytest`
 - Calibrate incidence: `python mighti/calibration/calibration_diseases.py`
 
