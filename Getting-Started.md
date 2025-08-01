@@ -1,46 +1,129 @@
-**Note:** If you encounter any issues during setup, please report them to the development team. Your feedback helps us improve the installation process for future users.
+This guide walks you through setting up a clean environment and running MIGHTI in **Spyder**, **VS Code**, or any IDE of your choice.
 
+**Recommended**: Do **not** install MIGHTI in your base (root) environment.  
+Instead, use a dedicated `conda` environment for clean reproducibility.
 
-## Step-by-Step Guide to Installing MIGHTI (Beginner-Friendly)
+---
 
+## Step 1: Install Anaconda (if not already installed)
 
-### Step 1: Install Python and Spyder
+1. Go to the [Anaconda website](https://www.anaconda.com/products/distribution)  
+   → Create a free account if needed.
 
-1. Go to the [Anaconda website](https://www.anaconda.com/products/distribution).  
-   You may need to create a free account to download.
+2. Download the **Anaconda Distribution** for your operating system (Windows, macOS, or Linux).
 
-2. Download the **Anaconda Distribution** installer for your operating system (Windows, macOS, or Linux).
-
-3. Follow the installation instructions. Anaconda will install:
+3. Follow installation instructions. This will install:
    - Python
-   - Spyder (a user-friendly Python editor)
-   - The `conda` package manager
+   - Spyder
+   - Conda package manager
 
-### Step 2: Open Spyder
+---
 
-1. Launch **Anaconda Navigator** from your Applications or Start Menu.
+## Step 2: Open a Terminal
 
-2. Click **Launch** under the **Spyder** icon.
+**Mac:**  
+Go to `Applications → Utilities → Terminal`
 
-3. Spyder should open with:
-   - A script editor (left panel)
-   - A console (bottom right), where you will run commands
+**Windows:**  
+Open **Anaconda Prompt**
 
-### Step 3: Install MIGHTI and Dependencies
+---
 
-In the Spyder **console**, type the following **one line at a time**.
+## Step 3: Create a Clean Conda Environment
 
-> In Spyder, you might need prefix each command with `!` to run shell commands.
+Create a new environment for MIGHTI:
+
+```bash
+conda create --name mighti python=3.11
+conda activate mighti
+```
+
+You can replace `mighti` with any name you prefer.
+
+---
+
+## Step 4: Download and Install MIGHTI
+
+Navigate to where you want to store MIGHTI:
+
+```bash
+cd ~/Documents  # Or any other folder
+git clone https://github.com/starsimhub/mighti.git
+cd mighti
+```
+
+Install MIGHTI in **editable mode**:
+
+```bash
+pip install -e .
+```
+
+Install required dependencies:
+
+```bash
+pip install -r docs/requirements.txt
+```
+
+> If you want to use calibration or documentation features, `requirements.txt` already includes all necessary packages (e.g., `pytest`, `optuna`, `sphinx`, etc.)
+
+---
+
+## Step 5 (Optional): Enable Spyder Compatibility
+
+If you're using **Spyder**, install the Spyder kernel:
+
+```bash
+conda install spyder-kernels=2.5
+```
+
+(Or: `pip install spyder-kernels==2.5.*`)
+
+---
+
+## Step 6: Point Spyder to the New Environment
+
+1. Open **Spyder**
+2. Go to `Preferences → Python Interpreter`
+3. Choose:  
+   **"Use the following Python interpreter"**  
+   → Navigate to:
+   - **Mac**: `/opt/anaconda3/envs/mighti/bin/python`
+   - **Windows**: `C:\\Users\\yourname\\anaconda3\\envs\\mighti\\python.exe`
+4. Click **Apply and OK**
+5. Restart Spyder
+
+---
+
+## Step 7: Confirm Setup
+
+In the Spyder **Console**, run:
 
 ```python
-# Clone the repository
-git clone https://github.com/starsimhub/mighti.git
+import sys
+print(sys.executable)
+```
 
-# Change into the directory
-cd mighti
+You should see the path to your conda environment, e.g.,
 
-# Install MIGHTI in editable mode
-pip install -e .
+```bash
+/opt/anaconda3/envs/mighti/bin/python
+```
 
-# Install required dependencies
-pip install starsim stisim
+---
+
+## You're Done!
+
+You can now:
+- Run `mighti_main.py` simulations
+- Use Spyder, VS Code, or Terminal
+- Run tests: `pytest`
+- Calibrate incidence: `python mighti/calibration/calibration_diseases.py`
+
+---
+
+## Troubleshooting
+
+If you encounter issues:
+- Check that the right environment is activated
+- Reinstall with `pip install -e .` after any major code update
+- Report bugs via GitHub Issues
