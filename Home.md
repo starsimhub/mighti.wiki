@@ -62,28 +62,32 @@ Prevalence-matching calibration (e.g., for p_acquire) is used to ensure realisti
 ---
 
 Wiki Pages for MIGHTI
-* [Getting Started](https://github.com/starsimhub/mighti/wiki/Getting-Started)
+* [Getting Started](https://github.com/starsimhub/mighti/wiki/01.-Getting-Started)
 Installation, dependencies, and how to run your first simulation.
 
-* [Parameter Preparation](https://github.com/starsimhub/mighti/wiki/Parameter-Preparation)
+* [Parameter Preparation](https://github.com/starsimhub/mighti/wiki/02.Parameter-Preparation)
 Guide to preparing and formatting inputs such as p_death, dur_condition, and demographic files.
 
-* [Health Conditions Module](https://github.com/starsimhub/mighti/wiki/Health-Conditions)
+* [Health Conditions Module](https://github.com/starsimhub/mighti/wiki/03.Health-Conditions)
 Overview of how diseases (e.g., HIV, diabetes, cancer) are modeled in disease directry.
 
-* [Interactions Module](https://github.com/starsimhub/mighti/wiki/Disease-Interactions)
+* [Interactions Module](https://github.com/starsimhub/mighti/wiki/04.Disease-Interactions)
 Overview of how HC-HC and HC-HIV interactions are modeled in interaction.py.
 
-* [Interventions Module](https://github.com/starsimhub/mighti/wiki/Interventions)
-How interventions (e.g., ART, PrEP, lifestyle changes) are defined and targeted in interventions.py and each health condition class.
-
-* [SDoH Module](https://github.com/starsimhub/mighti/wiki/Social-Determinants-of-Health)
-
-* [CASM Conditions and Adherence](https://github.com/starsimhub/mighti/wiki/Adherence-and-CASM)
+* [CASM Conditions and Adherence](https://github.com/starsimhub/mighti/wiki/05.Adherence-and-CASM)
 Modeling adherence disrupters like depression, alcohol, tobacco, etc. via adherence.py.
 
-* [Calibration](https://github.com/starsimhub/mighti/wiki/Calibration)
+* [SDoH Module](https://github.com/starsimhub/mighti/wiki/06.Social-Determinants-of-Health)
+
+* [Interventions Module](https://github.com/starsimhub/mighti/wiki/07.Interventions)
+How interventions (e.g., ART, PrEP, lifestyle changes) are defined and targeted in interventions.py and each health condition class.
+
+* [Analyzers] (https://github.com/starsimhub/mighti/wiki/08.Analyzers)
+
+* [Calibration](https://github.com/starsimhub/mighti/wiki/09.Calibration)
 Steps for fitting acquisition probabilities to prevalence data via Starsim’s calibration tools.
 
-* [Simulation Examples](https://github.com/starsimhub/mighti/wiki/Examples)
+* [Simulation Examples](https://github.com/starsimhub/mighti/wiki/10.Examples)
 End-to-end run of mighti_main.py, life expectancy estimation, and sample results.
+
+* [Microcosting and Cost-Effectiveness Analysis](https://github.com/starsimhub/mighti/wiki/11.-Microcosting-and-Cost%E2%80%90Effectiveness-Analysis)
