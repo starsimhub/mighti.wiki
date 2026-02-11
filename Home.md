@@ -82,7 +82,7 @@ Modeling adherence disrupters like depression, alcohol, tobacco, etc. via adhere
 * [Interventions Module](https://github.com/starsimhub/mighti/wiki/07.Interventions)
 How interventions (e.g., ART, PrEP, lifestyle changes) are defined and targeted in interventions.py and each health condition class.
 
-* [Analyzers] (https://github.com/starsimhub/mighti/wiki/08.Analyzers)
+* [Analyzers](https://github.com/starsimhub/mighti/wiki/08.Analyzers)
 
 * [Calibration](https://github.com/starsimhub/mighti/wiki/09.Calibration)
 Steps for fitting acquisition probabilities to prevalence data via Starsim’s calibration tools.
