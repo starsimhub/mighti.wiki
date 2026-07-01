@@ -6,7 +6,7 @@ MIGHTI (Model of Inter-Generational Health, Transmission, and Interventions) is 
 
 MIGHTI simulates a wide range of health conditions (HCs), including both noncommunicable diseases (NCDs) such as diabetes, cardiovascular disease, and depression, and infectious diseases (IDs) such as HIV, tuberculosis, and HPV.
 
-![](https://github.com/starsimhub/mighti/blob/main/docs/images/MIGHTI.png)
+![](url)
 ---
 
 ## Core Inputs
