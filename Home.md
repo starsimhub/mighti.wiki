@@ -36,7 +36,7 @@ Prevalence-matching calibration (e.g., for p_acquire) is used to ensure realisti
 - Flexible enough to include SDoH-targeting interventions
 
 ### Social Determinants of Health (SDoH)
-- Modules like `HousingSituation`, `IncomeSituation`, and `EducationSituation`
+- Modules like `NeighbourhoodSituation `, `EconomicSituation `, and `EducationSituation`
 - Used to drive disparities in access, eligibility, and outcomes
 
 ### CASM-Based Adherence Disruption
