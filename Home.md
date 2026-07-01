@@ -7,6 +7,8 @@ MIGHTI (Model of Inter-Generational Health, Transmission, and Interventions) is 
 MIGHTI simulates a wide range of health conditions (HCs), including both noncommunicable diseases (NCDs) such as diabetes, cardiovascular disease, and depression, and infectious diseases (IDs) such as HIV, tuberculosis, and HPV.
 
 ![](https://github.com/starsimhub/mighti/blob/main/docs/images/architecture.jpg)
+# Overview of the MIGHTI Simulation Framework
+
 ---
 
 ## Core Inputs
@@ -16,9 +18,9 @@ MIGHTI requires the following input datasets:
 - **Demographics:** Age distribution, fertility, and mortality (via life tables)
 - **Disease Parameters:** Acquisition, remission, mortality, relative risks, condition-specific attributes
 - **Intervention Coverage:** Time-varying data (e.g., ART scale-up, T2D treatment programs)
-- **Social Determinants (SDoH):** Individual-level states like housing instability, education, and income
+- **Social Determinants (SDoH):** Individual-level states like housing stability, education, and income
 
-Prevalence-matching calibration (e.g., for p_acquire) is used to ensure realistic simulations.
+Prevalence-matching calibration (e.g., for `p_acquire`) is used to ensure realistic simulations. See [Calibration](09.-Calibration).
 
 ---
 
@@ -26,68 +28,65 @@ Prevalence-matching calibration (e.g., for p_acquire) is used to ensure realisti
 
 ### Structured Disease Interactions
 - HIV-HC and HC-HC interactions are supported via connectors
-- Interactions adjust susceptibility or mortality dynamically
-- Input via interpretable CSV files
+- Interactions adjust **acquisition susceptibility** (`rel_sus`) dynamically
+- Input via interpretable CSV files (`data/processed/rel_sus.csv` and parameter `rel_sus` column)
 
 ### Intervention Logic
 - Supports screening, treatment, and prevention
 - Coverage can be static or time-varying
-- Interventions can modify p_acquire, p_death, remission, etc.
-- Flexible enough to include SDoH-targeting interventions
+- Interventions can modify care delivery, disease outcomes, and SDoH states
+- Flexible enough to include SDoH-targeting interventions (e.g., housing support)
 
 ### Social Determinants of Health (SDoH)
-- Modules like `NeighbourhoodSituation `, `EconomicSituation `, and `EducationSituation`
-- Used to drive disparities in access, eligibility, and outcomes
+- Modules like `NeighbourhoodSituation`, `EconomicSituation`, and `EducationSituation`
+- Per-agent binary states with optional maternal inheritance
+- Primary default pathway: **adherence penalties** and intervention targeting
 
 ### CASM-Based Adherence Disruption
-- CASM stands for constellation of alcohol, substance, and mood-related
+- CASM stands for **constellation of alcohol, substance, and mood-related**
 - Adherence affected by binary flags for 7 CASM conditions:
   - Alcohol use, depression, anxiety, pain, tobacco, opioid, stimulant use
-- Uses a multidimensional lookup table of adherence probabilities
-- Treatment of CASM conditions can improve adherence via spillover effects
+- Multiplicative adherence model with SDoH factors
+- Treatment of CASM conditions can improve adherence via spillover effects when conditions remit
 
-### Pathways from interventions to Health Outcomes
-![](https://github.com/starsimhub/mighti/blob/main/docs/images/pathway2.png)
+### Pathways from Interventions to Health Outcomes
+
+> **Pathway diagram:** Attach your intervention → adherence → outcomes figure to this wiki page.
 
 ---
 
 ## Model Capabilities
 
-- Estimate **life expectancy** by sex and scenario
 - Track **incidence, prevalence, and mortality** for each disease
-- Simulate intervention rollouts and **counterfactuals**
+- Simulate intervention rollouts and **counterfactuals** (via scenario scripts)
 - Quantify effect of **SDoH and adherence disruptors**
-- Use Starsim’s built-in calibration tools for **prevalence fitting**
+- **Life expectancy and YLL utilities** via `mighti/analysis/life_expectancy.py` and demography analyzers (optional; not shown in the default `mighti_main.py` example)
+- **Prevalence calibration** via Optuna (`mighti/calibration/calibration_diseases_ver2.py`)
+
+Research-specific analyses (e.g., multi-condition life expectancy attribution) live in **companion project repositories** that import MIGHTI as a library.
 
 ---
 
-Wiki Pages for MIGHTI
-* [Getting Started](https://github.com/starsimhub/mighti/wiki/01.-Getting-Started)
-Installation, dependencies, and how to run your first simulation.
+## Wiki Pages for MIGHTI
 
-* [Parameter Preparation](https://github.com/starsimhub/mighti/wiki/02.Parameter-Preparation)
-Guide to preparing and formatting inputs such as p_death, dur_condition, and demographic files.
+* [Getting Started](01.-Getting-Started) — Installation, dependencies, and how to run your first simulation.
 
-* [Health Conditions Module](https://github.com/starsimhub/mighti/wiki/03.Health-Conditions)
-Overview of how diseases (e.g., HIV, diabetes, cancer) are modeled in disease directry.
+* [Parameter Preparation](02.-Parameter-Preparation) — Guide to preparing and formatting inputs such as `p_death`, `dur_condition`, and demographic files.
 
-* [Interactions Module](https://github.com/starsimhub/mighti/wiki/04.Disease-Interactions)
-Overview of how HC-HC and HC-HIV interactions are modeled in interaction.py.
+* [Health Conditions](03.-Health-Conditions) — Overview of how diseases (e.g., HIV, diabetes, cancer) are modeled in `mighti/diseases/`.
 
-* [CASM Conditions and Adherence](https://github.com/starsimhub/mighti/wiki/05.Adherence-and-CASM)
-Modeling adherence disrupters like depression, alcohol, tobacco, etc. via adherence.py.
+* [Disease Interactions](04.-Disease-Interactions) — HC-HC and HIV-HC connectors in `mighti/interactions/connectors.py`.
 
-* [SDoH Module](https://github.com/starsimhub/mighti/wiki/06.Social-Determinants-of-Health)
+* [Adherence and CASM](05.-Adherence-and-CASM) — Adherence pipeline in `mighti/interventions/adherence.py`.
 
-* [Interventions Module](https://github.com/starsimhub/mighti/wiki/07.Interventions)
-How interventions (e.g., ART, PrEP, lifestyle changes) are defined and targeted in interventions.py and each health condition class.
+* [Social Determinants of Health](06.-Social-Determinants-of-Health) — SDoH modules in `mighti/sdoh/`.
 
-* [Analyzers](https://github.com/starsimhub/mighti/wiki/08.Analyzers)
+* [Interventions](07.-Interventions) — HIV wrappers, SDoH programs, and disease-specific treatments in `mighti/interventions/`.
 
-* [Calibration](https://github.com/starsimhub/mighti/wiki/09.Calibration)
-Steps for fitting acquisition probabilities to prevalence data via Starsim’s calibration tools.
+* [Analyzers](08.-Analyzers) — Outcome tracking modules in `mighti/analyzers/`.
 
-* [Simulation Examples](https://github.com/starsimhub/mighti/wiki/10.Examples)
-End-to-end run of mighti_main.py, life expectancy estimation, and sample results.
+* [Calibration](09.-Calibration) — Fitting `p_acquire` (and optionally `p_death`) to observed prevalence with Optuna.
 
-* [Microcosting and Cost-Effectiveness Analysis](https://github.com/starsimhub/mighti/wiki/11.-Microcosting-and-Cost%E2%80%90Effectiveness-Analysis)
+* [Simulation Examples](10.-Examples) — End-to-end run of `mighti_main.py` and plotting helpers.
+
+* [Microcosting and Cost-Effectiveness Analysis](11.-Microcosting-and-Cost‐Effectiveness-Analysis) — `MicrocostingAnalyzer` and CEA workflow.
